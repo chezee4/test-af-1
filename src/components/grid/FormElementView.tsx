@@ -19,8 +19,12 @@ const contrastSx = (textColor: string) => ({
   '& .MuiInputLabel-root': { color: textColor },
   '& .MuiInputLabel-root.Mui-focused': { color: textColor },
   '& .MuiOutlinedInput-notchedOutline': { borderColor: textColor },
-  '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: textColor },
-  '& .Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: textColor },
+  // 4-class selectors: MUI's own hover/focus rules (3 classes) must not win and
+  // repaint the outline black/primary on colored backgrounds.
+  '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': { borderColor: textColor },
+  '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': {
+    borderColor: textColor,
+  },
   '& .MuiSvgIcon-root': { color: textColor },
 });
 
