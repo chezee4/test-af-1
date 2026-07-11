@@ -1,9 +1,0 @@
-{
-  "short_name": "Element Drawer",
-  "name": "Element Drawer — React Coding Task",
-  "icons": [],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#4F46E5",
-  "background_color": "#F4F6FB"
-}
